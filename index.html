@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fizika Dunyosi - Primov Shahzod</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-atom animate-spin"></i> <span id="nav-logo">Fizika Dunyosi</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#classes" id="m-classes">Sinflar</a></li>
+                <li><a href="#books" id="m-books">Kutubxona</a></li>
+                <li><a href="#quiz" id="m-quiz">DTM Quiz</a></li>
+                <li><a href="#science" id="m-science">Ilmiy Ishlar</a></li>
+            </ul>
+        </nav>
+        <div class="settings">
+            <button class="icon-btn" onclick="toggleSettingsModal()" title="Sozlamalar">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+            <select id="lang-select" onchange="changeLanguage()">
+                <option value="uz">O'zbekcha</option>
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 id="hero-title">DTM Imtihonlariga Mukammal Tayyorgarlik</h1>
+            <p id="hero-desc">7-sinfdan 11-sinfgacha bo'lgan fizika darsliklari, testlar va elektron kitoblar platformasi.</p>
+            <a href="#quiz" class="btn" id="hero-btn">Testni Boshlash</a>
+        </div>
+    </section>
+
+    <section id="classes" class="container">
+        <h2 class="section-title" id="title-classes">Maktab Darsliklari va Video Darslar</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=400&q=80" alt="7-sinf">
+                <h3>7 - Sinf Fizika</h3>
+                <p id="c7-text">Fizika fani asoslari, mexanik harakat va modda tuzilishi.</p>
+                <a href="https://www.youtube.com" target="_blank" class="btn-sm"><i class="fa-solid fa-video"></i> Video Dars</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507668077129-56e32842fceb?auto=format&fit=crop&w=400&q=80" alt="8-sinf">
+                <h3>8 - Sinf Fizika</h3>
+                <p id="c8-text">Issiqlik hodisalari, elektr va magnit maydoni asoslari.</p>
+                <a href="https://www.youtube.com" target="_blank" class="btn-sm"><i class="fa-solid fa-video"></i> Video Dars</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=400&q=80" alt="9-sinf">
+                <h3>9 - Sinf Fizika</h3>
+                <p id="c9-text">Kinematika, dinamika va saqlanish qonunlari.</p>
+                <a href="https://www.youtube.com" target="_blank" class="btn-sm"><i class="fa-solid fa-video"></i> Video Dars</a>
+            </div>
+            <div class="card highlight">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=400&q=80" alt="10-11-sinf">
+                <h3>10 - 11 Sinf (DTM)</h3>
+                <p id="c11-text">Optika, kvant fizikasi va chuqurlashtirilgan masala yechimlari.</p>
+                <a href="https://www.youtube.com" target="_blank" class="btn-sm"><i class="fa-solid fa-video"></i> DTM Darslari</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="books" class="container" style="background: rgba(255,255,255,0.02);">
+        <h2 class="section-title" id="title-books">Elektron Kitoblar (PDF)</h2>
+        <div class="grid">
+            <div class="book-card">
+                <i class="fa-solid fa-book-open fa-3x" style="color: var(--primary-color);"></i>
+                <h4>7-Sinf Fizika Darslik</h4>
+                <a href="#" class="download-link" onclick="alert('Kitob yuklab olinmoqda...')"><i class="fa-solid fa-download"></i> Yuklab olish</a>
+            </div>
+            <div class="book-card">
+                <i class="fa-solid fa-book-open fa-3x" style="color: var(--primary-color);"></i>
+                <h4>9-Sinf Fizika Darslik</h4>
+                <a href="#" class="download-link" onclick="alert('Kitob yuklab olinmoqda...')"><i class="fa-solid fa-download"></i> Yuklab olish</a>
+            </div>
+            <div class="book-card">
+                <i class="fa-solid fa-book-bookmark fa-3x" style="color: #ff9f43;"></i>
+                <h4>DTM To'plam (Yechimlari bilan)</h4>
+                <a href="#" class="download-link" onclick="alert('To\'plam yuklab olinmoqda...')"><i class="fa-solid fa-download"></i> Yuklab olish</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="container">
+        <h2 class="section-title" id="title-quiz">DTM Darajasidagi Onlayn Quiz</h2>
+        <div class="quiz-box">
+            <div id="quiz-container">
+                <h3 id="question-text">Savol yuklanmoqda...</h3>
+                <div class="options" id="options-container"></div>
+                <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Keyingi savol</button>
+            </div>
+            <div id="result-container" style="display:none;">
+                <h3 id="result-title">Natija:</h3>
+                <p id="result-score"></p>
+                <button class="btn" onclick="restartQuiz()">Qayta urinish</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="science" class="container">
+        <h2 class="section-title" id="title-science">Ilmiy Tadqiqotlar va Yangiliklar</h2>
+        <div class="science-grid">
+            <div class="science-card">
+                <i class="fa-solid fa-chart-line fa-2x"></i>
+                <h3>Kvant Mexanikasi Asrorlari</h3>
+                <p id="sci-1">Zamonaviy fizika sohasidagi eng so'nggi tadqiqotlar va kashfiyotlar tahlili.</p>
+            </div>
+            <div class="science-card">
+                <i class="fa-solid fa-lightbulb fa-2x"></i>
+                <h3>Muqobil Energiya Manbalari</h3>
+                <p id="sci-2">Yashil energiya va quyosh panellarining foydali ish koeffitsiyentini oshirish usullari.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Barcha huquqlar himoyalangan.</p>
+        <p><i class="fa-solid fa-user-tie"></i> Loyiha Yaratuvchisi va Egasi: <strong style="color: #00d2ff;">Primov Shahzod</strong></p>
+    </footer>
+
+    <div class="modal" id="settings-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleSettingsModal()">&times;</span>
+            <h3 id="set-title"><i class="fa-solid fa-sliders"></i> Sayt Sozlamalari</h3>
+            <hr style="margin: 10px 0; opacity: 0.2;">
+            
+            <div class="setting-item">
+                <span id="set-theme">Mavzu (Theme):</span>
+                <div class="btn-group">
+                    <button class="btn-sm" onclick="setTheme('dark')"><i class="fa-solid fa-moon"></i> Dark</button>
+                    <button class="btn-sm" onclick="setTheme('light')"><i class="fa-solid fa-sun"></i> Light</button>
+                </div>
+            </div>
+
+            <div class="setting-item">
+                <span id="set-font">Shrift o'lchami:</span>
+                <div class="btn-group">
+                    <button class="btn-sm" onclick="setFontSize('small')">A-</button>
+                    <button class="btn-sm" onclick="setFontSize('normal')">A</button>
+                    <button class="btn-sm" onclick="setFontSize('large')">A+</button>
+                </div>
+            </div>
+            
+            <p style="font-size: 11px; color: #aaa; text-align: center; margin-top: 15px;">Dasturchi: Primov Shahzod</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
